@@ -1,0 +1,42 @@
+# Spec: `<Feature Name>`
+
+<!--
+Feature specification / PRD produced before implementation (e.g., after a
+design interview). Reference canonical terms from `GLOSSARY.md` and respect
+binding decisions in `docs/adr/`.
+
+Copy this file to `docs/specs/<kebab-case-feature>.md`.
+-->
+
+- **Status:** Draft | Approved | Implemented
+- **Owner:** `<name>`
+- **Related ADRs:** `<e.g., ADR-0001>`
+
+## Problem
+
+What user or system problem are we solving, and why now?
+
+## Goals
+
+- `<Concrete outcome 1>`
+- `<Concrete outcome 2>`
+
+## Non-Goals
+
+- `<Explicitly out of scope item>`
+
+## Domain Terms
+
+Reference `GLOSSARY.md` or list any new terms introduced by this feature (and update `GLOSSARY.md` when approved).
+
+## Design & Vertical Slices
+
+Break the work into small, end-to-end testable slices (tracer bullets first):
+
+1. `<Slice 1>`
+2. `<Slice 2>`
+
+## Acceptance Criteria
+
+- [ ] `<Testable behavior 1>`
+- [ ] `<Testable behavior 2>`
