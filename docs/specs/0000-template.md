@@ -29,6 +29,12 @@ What user or system problem are we solving, and why now?
 
 Reference `GLOSSARY.md` or list any new terms introduced by this feature (and update `GLOSSARY.md` when approved).
 
+## Domain Errors
+
+List expected business failures identified during requirements/grilling (not unexpected system exceptions):
+
+- `<e.g., OrderAlreadyShipped — when canceling an order after shipment>`
+
 ## Architecture & Mental Model
 
 <!--

@@ -11,6 +11,7 @@ Minimalist repository template for agentic coding, built around progressive disc
 - `docs/adr/` — Architecture Decision Records (accepted ADRs are binding).
 - `docs/agents/` — Repo-specific operational workflows (issue tracker, labels, PRs).
 - `docs/specs/` — Feature specifications and PRDs.
+- `docs/standards/` — Tech-specific coding standards (C#/.NET, JS/TS, React, Android/Kotlin, Web/API).
 
 ## Using This Template
 
