@@ -22,6 +22,10 @@ dumps here. Put deeper reference material in linked docs below.
 - **Lint / Format:** `<e.g., pnpm lint>`
 - **Build:** `<e.g., pnpm build>`
 
+## Communication
+
+- Write responses, plans, and documentation at ~80% **ASD-STE100 (Simplified Technical English)**: short active-voice sentences (≤20–25 words), one instruction per sentence, concrete verbs, no filler or hedging, and canonical terms from `GLOSSARY.md`.
+
 ## Working Principles
 
 - **Think before coding:** Surface assumptions and ambiguity; ask instead of guessing silently.
