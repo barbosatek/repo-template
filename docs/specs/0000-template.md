@@ -29,12 +29,29 @@ What user or system problem are we solving, and why now?
 
 Reference `GLOSSARY.md` or list any new terms introduced by this feature (and update `GLOSSARY.md` when approved).
 
-## Design & Vertical Slices
+## Architecture & Mental Model
 
-Break the work into small, end-to-end testable slices (tracer bullets first):
+<!--
+Developer-driven: align on the target architecture before slicing implementation
+(key modules/boundaries, data flow, design patterns, and any new ADRs needed).
+-->
+
+- **Boundaries & modules:** `<Which modules own what>`
+- **Data flow & patterns:** `<Key abstractions, seams, or design patterns>`
+
+## Implementation Slices
+
+Deliver the agreed architecture in small, end-to-end testable vertical slices (tracer bullet first):
 
 1. `<Slice 1>`
 2. `<Slice 2>`
+
+## Verification Plan
+
+How we will prove this works before calling it done:
+
+- **Automated tests:** `<Unit / integration / regression tests to add>`
+- **Runtime checks:** `<Commands, endpoints, or UI flows to verify>`
 
 ## Acceptance Criteria
 

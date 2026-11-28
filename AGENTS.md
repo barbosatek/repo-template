@@ -22,6 +22,15 @@ dumps here. Put deeper reference material in linked docs below.
 - **Lint / Format:** `<e.g., pnpm lint>`
 - **Build:** `<e.g., pnpm build>`
 
+## Working Principles
+
+- **Think before coding:** Surface assumptions and ambiguity; ask instead of guessing silently.
+- **Intentional design, no speculative bloat:** Follow the architecture and design patterns established in `CODING_STANDARDS.md`, `docs/adr/`, or the current conversation—write clean, well-structured code, but avoid unrequested features or speculative abstractions.
+- **Scoped Boy Scout rule:** Leave code you touch cleaner than you found it—refactor local rough edges when it clearly improves readability or maintainability, and clean up any orphans you create. Flag larger, unrelated refactors before taking them on.
+- **Fix root causes:** Trace failures to their origin; never mask bugs with defensive hacks or swallowed errors.
+- **Prove it works:** Compiling/typechecking is not proof—verify real behavior with tests or runtime output. Every bug fix must include a test that reproduces the bug and proves the fix (see `TESTING_STANDARDS.md`).
+- **No shortcuts:** Never rationalize skipping verification because a change "looks trivial."
+
 ## Hard Constraints
 
 <!--
@@ -35,6 +44,7 @@ If a rule can be enforced by a linter, typechecker, or test, put it there instea
 
 - **Domain terminology:** `GLOSSARY.md` — canonical terms and terms to avoid.
 - **Coding standards:** `CODING_STANDARDS.md` — judgment-call conventions used during implementation and code review.
+- **Testing standards:** `TESTING_STANDARDS.md` — test levels, unit scope, and verification conventions.
 - **Architecture decisions:** `docs/adr/` — accepted ADRs are binding constraints.
 - **Agent operations:** `docs/agents/` — issue tracker, triage labels, and workflow conventions.
 - **Feature specs:** `docs/specs/` — PRDs and feature specifications.

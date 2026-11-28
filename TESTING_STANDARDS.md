@@ -1,0 +1,48 @@
+# Testing Standards
+
+<!--
+Testing conventions across three categories: Unit Tests, Integration Tests
+(including E2E / browser verification), and Evals (for AI/LLM features).
+Customize placeholders in the consuming repository.
+-->
+
+## Core Rules
+
+- **TDD by default:** Write tests first; only add tests after implementation in exceptional cases.
+- **Bug fixes require regression tests:** Every bug fix must include a test that reproduces the bug (fails before the fix, passes after).
+- **Dedicated test location:** Keep tests in their own project or folder (`tests/unit/`, `tests/integration/`, `tests/evals/`) rather than co-located with source files, mirroring the source directory structure.
+- **Clear test structure:** Organize every test into explicit **Arrange**, **Act**, and **Assert** sections.
+- **Coverage targets (Agile Testing Pyramid):** Target **90%+ code coverage** from unit tests (the fast, in-memory base) and **100% combined code coverage** once integration tests cover the remaining real I/O, DB, network, browser, and wiring seams. Never game coverage with weak assertions; exclude only generated or boilerplate files via coverage config.
+
+---
+
+## 1. Unit Tests (Isolated In-Memory)
+
+All unit tests run isolated in memory—all I/O, database, network, and external dependencies must be abstracted behind interfaces (mocked or faked). As unit size grows, the focus shifts from method-level behavior to business behavior.
+
+| Size | Scope | Focus | Naming Style | Collaborators & Assertions |
+| --- | --- | --- | --- | --- |
+| **Small** | Single method in a class | Method implementation behavior | `UnitOfWork_StateUnderTest_ExpectedBehavior` | Always assert exact argument values and call counts on mocked collaborators (plus return values/state). |
+| **Medium** | Multiple public methods in a class | Class behavior | `UnitOfWork_StateUnderTest_ExpectedBehavior` | Always assert exact argument values and call counts on mocked collaborators (plus return values/state). |
+| **Large** | Multiple classes | Business behavior | Given-When-Then | Prefer in-memory fakes over mocks at I/O boundaries; verify business outcomes. |
+| **XLarge** | Multiple projects / modules | Cross-module business behavior | Given-When-Then | Prefer in-memory fakes over mocks at I/O boundaries; verify business outcomes. |
+
+---
+
+## 2. Integration Tests (Real Dependencies)
+
+Integration tests exercise real dependencies—databases, filesystem I/O, network services, or browsers—and do **not** run isolated in memory.
+
+- **Naming:** Given-When-Then (with Arrange / Act / Assert sections).
+- **Focus:** Where possible, verify business behavior through real boundaries (exercising wiring as a byproduct rather than testing wiring in isolation).
+- **E2E & Frontend Browser Verification (subtype):** End-to-end user journeys belong under integration tests. For frontend applications, always include a browser verification suite.
+
+---
+
+## 3. Evals (AI / LLM Features)
+
+Evals are the test equivalent for LLM-powered features and must be wrapped in the repository's standard test framework.
+
+- **Scope:** Always add evals that test LLM instructions in isolation when possible; include surrounding business logic in code only when necessary.
+- **Execution:** Because the LLM is a network dependency, run evals on the CI build agent or ad-hoc locally when requested (separate from the fast unit test loop).
+- **Pass thresholds & graders:** `<Define pass-rate thresholds, datasets, and grading rubrics in the consuming repo.>`
