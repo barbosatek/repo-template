@@ -17,7 +17,8 @@ dumps here. Put deeper reference material in linked docs below.
 <!-- Replace with the exact commands agents should run to verify changes. -->
 - **Install:** `<e.g., pnpm install>`
 - **Dev:** `<e.g., pnpm dev>`
-- **Test:** `<e.g., pnpm test>`
+- **Test (Unit + Coverage ≥90%):** `<e.g., pnpm test:coverage>`
+- **Test (Integration / Browser E2E):** `<e.g., pnpm test:e2e>`
 - **Typecheck:** `<e.g., pnpm typecheck>`
 - **Lint / Format:** `<e.g., pnpm lint>`
 - **Build:** `<e.g., pnpm build>`
@@ -42,7 +43,8 @@ Only include non-obvious rules the agent cannot infer from code or linters.
 If a rule can be enforced by a linter, typechecker, or test, put it there instead.
 -->
 - Never edit generated files (list paths, e.g., `src/generated/**`).
-- Always run tests and typechecks before finishing a task.
+- Always run tests, coverage thresholds, and typechecks before finishing a task.
+- Always follow `TESTING_STANDARDS.md` when adding or modifying tests: Arrange/Act/Assert structure, `UnitOfWork_StateUnderTest_ExpectedBehavior` naming for small/medium unit tests, Given-When-Then for integration/E2E tests, and ≥90% line coverage.
 
 ## Reference Docs (Read On Demand)
 
