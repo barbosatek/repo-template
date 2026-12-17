@@ -9,7 +9,7 @@ Customize placeholders in the consuming repository.
 ## Core Rules
 
 - **TDD by default:** Write tests first; only add tests after implementation in exceptional cases.
-- **Bug fixes require regression tests:** Every bug fix must include a test that reproduces the bug (fails before the fix, passes after).
+- **Bug fixes & regressions always require regression tests:** Every bug fix or regression fix—including small UI, state, or async timing fixes—must include a test in the same change that reproduces the failure (fails before the fix, passes after). Never treat a fix as done until the regression test is written and passing.
 - **Dedicated test location:** Keep tests in their own project or folder (`tests/unit/`, `tests/integration/`, `tests/evals/`) rather than co-located with source files, mirroring the source directory structure. *(Language exceptions such as Rust `#[cfg(test)] #[allow(non_snake_case)] mod tests` or Go `*_test.go` are permitted for testing private helpers using exact `UnitOfWork_StateUnderTest_ExpectedBehavior` names without linter warnings; keep integration and E2E tests in dedicated folders.)*
 - **Clear test structure:** Organize every test into explicit **Arrange**, **Act**, and **Assert** sections.
 - **Coverage targets (Agile Testing Pyramid):** Target **90%+ code coverage** from unit tests (the fast, in-memory base) and **100% combined code coverage** once integration tests cover the remaining real I/O, DB, network, browser, and wiring seams. Never game coverage with weak assertions; exclude only generated or boilerplate files via coverage config.
