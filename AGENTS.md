@@ -17,11 +17,17 @@ dumps here. Put deeper reference material in linked docs below.
 <!-- Replace with the exact commands agents should run to verify changes. -->
 - **Install:** `<e.g., pnpm install>`
 - **Dev:** `<e.g., pnpm dev>`
-- **Test (Unit + Coverage ≥90%):** `<e.g., pnpm test:coverage>`
-- **Test (Integration / Browser E2E):** `<e.g., pnpm test:e2e>`
+- **Unit tests (≥90% coverage):** `<unit test command>`
 - **Typecheck:** `<e.g., pnpm typecheck>`
 - **Lint / Format:** `<e.g., pnpm lint>`
-- **Build:** `<e.g., pnpm build>`
+- **Build:** `<standard build command that runs the required tests>`
+
+### Other Test Levels
+
+| Level | Command | Required for build |
+| --- | --- | --- |
+| Integration | `<integration test command>` | Yes |
+| Evals | `<eval command>` | No |
 
 ## Communication
 
@@ -43,6 +49,8 @@ Only include non-obvious rules the agent cannot infer from code or linters.
 If a rule can be enforced by a linter, typechecker, or test, put it there instead.
 -->
 - Never edit generated files (list paths, e.g., `src/generated/**`).
+- Block the build until unit tests and all other required levels pass in order. Name each skipped or failed level. Never bypass a required level or retry automatically.
+- Follow [Required Tests for Builds](TESTING_STANDARDS.md#required-tests-for-builds). When scaffolding, enforce this rule in the native build command. Use that command locally and in CI.
 - Always run tests, coverage thresholds, and typechecks before finishing a task.
 - Always follow `TESTING_STANDARDS.md` when adding or modifying tests: Arrange/Act/Assert structure, `UnitOfWork_StateUnderTest_ExpectedBehavior` naming for small/medium unit tests, Given-When-Then for integration/E2E tests, and ≥90% line coverage.
 - **No bug or regression fix is complete without a regression test:** Every bug fix or regression fix must add or update a test in the same change that reproduces the failure before the fix and passes after it (never skip this even for 1–2 line UI/state fixes).
