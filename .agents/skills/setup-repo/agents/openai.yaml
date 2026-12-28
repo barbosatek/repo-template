@@ -1,0 +1,4 @@
+interface:
+  display_name: "Set Up Repository"
+  short_description: "Fill project documentation through a guided interview"
+  default_prompt: "Use $setup-repo to inspect this repository, ask about missing project details, and update its template documents."

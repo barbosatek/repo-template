@@ -6,6 +6,8 @@ every turn—avoid pasting long style guides, tutorials, or auto-generated repo
 dumps here. Put deeper reference material in linked docs below.
 -->
 
+When initializing a project from this template or refreshing its setup, use [`$setup-repo`](.agents/skills/setup-repo/SKILL.md). Inspect existing files before asking questions.
+
 ## Project
 
 <!-- One-sentence summary of what this repository does and its primary stack. -->
