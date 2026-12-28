@@ -72,6 +72,8 @@ All unit tests run isolated in memory—all I/O, database, network, and external
 | **Large** | Multiple classes | Business behavior | Given-When-Then | Prefer in-memory fakes over mocks at I/O boundaries; verify business outcomes. |
 | **XLarge** | Multiple projects / modules | Cross-module business behavior | Given-When-Then | Prefer in-memory fakes over mocks at I/O boundaries; verify business outcomes. |
 
+- **PascalCase rule (`UnitOfWork_StateUnderTest_ExpectedBehavior`):** Write all three segments in **PascalCase** separated by exactly two underscores, even in `snake_case` or `camelCase` languages (for example, `CalculateTotal_EmptyCart_ReturnsZero`, not `calculate_total_EmptyCart_ReturnsZero` or `calculateTotal_EmptyCart_ReturnsZero`).
+
 ---
 
 ## 2. Integration Tests (Real Dependencies)
