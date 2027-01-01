@@ -41,13 +41,20 @@ Rule of thumb:
 - Never persist runtime hash codes across runs or platforms; use an explicit deterministic hash or an RFC 4122 name-based UUID with a namespace GUID.
 - Use invariant formatting and explicit UTC ISO 8601 for machine-parsed data and timestamps.
 
-## Error Handling, Logging & Security
+## Error Handling & Security
 
 - **Separate domain errors from unexpected exceptions:** Define expected business failures (e.g., `InsufficientFunds`, `OrderAlreadyShipped`) in feature specs (`docs/specs/`) during requirements/grilling sessions, and return them explicitly rather than throwing. Let unexpected exceptions propagate to a centralized boundary.
-- **Log unexpected exceptions centrally:** Catch and log unhandled exceptions once at the application boundary (e.g., HTTP middleware or worker entrypoint) at `Error` level with exception message, stack trace, and correlation/request ID. Do not log and rethrow at every layer.
-- **Use structured logging:** Emit structured key-value fields rather than formatted strings, and use consistent log levels (`Debug`, `Info`, `Warn`, `Error`).
-- **Protect secrets and PII:** Never log passwords, tokens, API keys, or sensitive personal data, and never leak internal stack traces to external callers.
+- **Never leak internal details:** Never expose internal stack traces, secrets, or sensitive personal data to external callers.
 - Never build SQL queries or shell commands with raw string interpolation; always use parameterized APIs.
+
+## Observability & Telemetry
+
+- **Use OpenTelemetry for instrumentation:** Instrument services with vendor-neutral OpenTelemetry (OTel) APIs/SDKs and export via OTLP so observability backends remain swappable without code changes.
+- **Correlate traces, metrics, and logs:** Propagate W3C Trace Context (`traceparent`) across service and async boundaries, and include trace/span IDs (or correlation/request IDs) in structured logs so signals connect end-to-end.
+- **Use structured logging:** Emit structured key-value fields rather than formatted strings, and use consistent log levels (`Debug`, `Info`, `Warn`, `Error`).
+- **Log unexpected exceptions centrally:** Catch and log unhandled exceptions once at the application boundary (e.g., HTTP middleware or worker entrypoint) at `Error` level with exception message, stack trace, and trace/correlation ID. Do not log and rethrow at every layer.
+- **Follow OTel semantic conventions & guard cardinality:** Use standard OpenTelemetry attribute names for HTTP, DB, messaging, and RPC spans/metrics, and keep metric labels low-cardinality (never put unbounded values like user IDs, request IDs, or raw URLs in metric dimensions).
+- **Scrub secrets and PII from all telemetry:** Never record passwords, tokens, API keys, or sensitive personal data in logs, span attributes, or metric labels.
 
 ## Internationalization & Unicode
 
