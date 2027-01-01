@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "skills": {
+    "setup-repo": {
+      "summary": "Initializes or refreshes repository documentation inherited from repo-template through a guided setup interview.",
+      "whenToUse": [
+        "After creating a new repository from repo-template to replace template placeholders.",
+        "After a tech stack, build command, or workflow change requires reconciling project docs.",
+        "When you want a targeted refresh of specific project instruction files."
+      ],
+      "howItWorks": [
+        "Inspects root docs, manifests, lockfiles, build targets, test configuration, scripts, and CI workflows.",
+        "Maps each project field to repository evidence, a confirmed user decision, or an open question.",
+        "Interviews the user only for missing or conflicting decisions and previews proposed file edits.",
+        "Updates the smallest relevant sections while preserving custom prose, accepted ADRs, and linked instructions.",
+        "Runs validation checks and reports changed files, check results, remaining questions, and build blockers."
+      ],
+      "docsRead": [
+        {
+          "path": "AGENTS.md",
+          "purpose": "Checks root repository instructions before editing."
+        },
+        {
+          "path": "CLAUDE.md",
+          "purpose": "Checks whether Claude instructions link to AGENTS.md or stand alone."
+        },
+        {
+          "path": "CODING_STANDARDS.md",
+          "purpose": "Reviews existing coding conventions and rules."
+        },
+        {
+          "path": "docs/adr/*.md",
+          "purpose": "Checks accepted architecture decision records to preserve."
+        },
+        {
+          "path": "GLOSSARY.md",
+          "purpose": "Loads established domain terminology to preserve."
+        },
+        {
+          "path": "README.md",
+          "purpose": "Inspects existing project overview and template placeholders."
+        },
+        {
+          "path": "TESTING_STANDARDS.md",
+          "purpose": "Reviews existing testing standards and commands."
+        }
+      ],
+      "docsWritten": [
+        {
+          "path": "AGENTS.md",
+          "purpose": "Updates root agent instructions with confirmed project details."
+        },
+        {
+          "path": "CODING_STANDARDS.md",
+          "purpose": "Updates repository coding standards from confirmed stack decisions."
+        },
+        {
+          "path": "GLOSSARY.md",
+          "purpose": "Records confirmed domain terms for the repository."
+        },
+        {
+          "path": "README.md",
+          "purpose": "Replaces template placeholders with project purpose, prerequisites, and verified usage."
+        },
+        {
+          "path": "TESTING_STANDARDS.md",
+          "purpose": "Updates repository testing commands and standards."
+        }
+      ],
+      "taskGroup": "Documentation",
+      "platformLimits": [
+        "Edits project documentation only; changes build wiring or dependencies only when requested"
+      ],
+      "differences": [
+        "Reconciles repo-template project documentation rather than generating specs or code."
+      ],
+      "examples": [
+        "Use $setup-repo to inspect this repository and fill in its template documents.",
+        "Use $setup-repo to refresh TESTING_STANDARDS.md after switching test runners."
+      ],
+      "contentHash": "6ec503783cc27ae2c10aed48ecdec0dbb154f01e573f70afb65b9e2b2f9d2fc6",
+      "updatedAt": "2027-01-01T20:56:37Z"
+    }
+  },
+  "namespaces": {
+    "repo-template": {
+      "authorDisplayName": "Repo Template",
+      "aliases": [
+        "repo-template"
+      ],
+      "suggestedWorkflow": [
+        "1. Run $setup-repo to initialize or refresh repository docs"
+      ],
+      "updatedAt": "2027-01-01T21:19:56Z"
+    }
+  }
+}

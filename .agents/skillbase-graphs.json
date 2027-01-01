@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "namespaces": {
+    "repo-template": {
+      "namespace": "repo-template",
+      "authorDisplayName": "Repo Template",
+      "mentalModel": {
+        "headline": "Guided repository documentation setup and refresh",
+        "summary": "Inspect repository evidence first, interview only for missing decisions, and update template documentation safely.",
+        "routerSkill": null,
+        "setupSkill": "setup-repo",
+        "principles": [
+          "Inspect repository manifests, scripts, and docs before asking questions.",
+          "Preserve custom prose, local edits, and accepted architecture decisions.",
+          "Keep unresolved fields visibly open instead of inventing placeholder commands."
+        ]
+      },
+      "layers": [
+        {
+          "id": "setup",
+          "label": "Repository Setup",
+          "band": "left",
+          "color": "#4ec9b0"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "setup-repo",
+          "layer": "setup",
+          "order": 0,
+          "role": "Guided repo setup"
+        }
+      ],
+      "edges": [],
+      "journeys": [
+        {
+          "id": "bootstrap-new-repo",
+          "title": "Bootstrap a New Repository",
+          "category": "Project Setup",
+          "userPrompt": "I just created this repository from repo-template and need to fill in its project documentation.",
+          "tagline": "Replace template placeholders with verified project facts and commands.",
+          "steps": [
+            {
+              "node": "setup-repo",
+              "invokes": [],
+              "note": "Inspects manifests and scripts, asks only for missing decisions, and updates AGENTS.md, README.md, and standards docs.",
+              "prompt": "Use $setup-repo to inspect this repository, ask about missing project details, and update its template documents."
+            }
+          ]
+        },
+        {
+          "id": "refresh-after-stack-change",
+          "title": "Refresh Docs After a Stack Change",
+          "category": "Documentation",
+          "userPrompt": "We changed our test runner and build scripts and need our repository instructions reconciled.",
+          "tagline": "Reconcile only the affected project documentation while preserving custom edits.",
+          "steps": [
+            {
+              "node": "setup-repo",
+              "invokes": [],
+              "note": "Verifies current scripts and CI configuration, previews minimal edits, and refreshes the affected documentation.",
+              "prompt": "Use $setup-repo to refresh TESTING_STANDARDS.md and AGENTS.md after our test runner change."
+            }
+          ]
+        }
+      ],
+      "sourceHash": "5f59eea88bc50055f8c167694f3727813e59efae12c05cea7b9cee7187c9fec0",
+      "updatedAt": "2027-01-01T21:19:56Z"
+    }
+  }
+}
