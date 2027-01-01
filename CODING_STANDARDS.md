@@ -63,7 +63,7 @@ Rule of thumb:
 
 Follow Robert C. Martin's *Clean Code* naming principles:
 
-- **Make code self-documenting:** Express intent through clear names, small focused functions, and explicit types instead of explanatory comments. Reserve comments for *why* (non-obvious tradeoffs, invariants, or external constraints), not *what* the code already says.
+- **Make code self-documenting:** Express intent through clear names, small focused functions, and explicit types. If code needs a comment to explain *what* it does, refactor the code instead.
 - **Use domain terms:** Prefer canonical problem-domain names from `GLOSSARY.md`; use standard solution-domain terms (e.g., `Queue`, `Adapter`, `Repository`) for technical concepts.
 - **Reveal intent:** Choose names that explain *what* a symbol represents and *why* it exists without needing a comment (`elapsedDays`, not `d`).
 - **Avoid disinformation and noise words:** Do not misrepresent types (e.g., avoid `accountList` if it is not a list). Cut meaningless suffixes such as `Data`, `Info`, `Helper`, or `Manager`.
@@ -73,6 +73,17 @@ Follow Robert C. Martin's *Clean Code* naming principles:
 - **Pick one word per concept:** Use one consistent verb for equivalent operations across the codebase (do not mix `fetch`, `retrieve`, and `get` for the same concept).
 - **Scale name length with scope:** Keep short names (`i`, `x`) to tiny scopes like tight loops or short lambdas; use more descriptive names as scope grows.
 - **Avoid type encodings:** Skip Hungarian notation and redundant type prefixes unless required by language convention (e.g., `I` for C# interfaces).
+
+## Comments
+
+- **Do not explain the code:** Code must be self-explanatory. Never write comments that restate *what* the code does, narrate control flow, or compensate for unclear naming or structure—refactor the code instead.
+- **Explain *why*, only in exceptional cases:** Add a comment only when the code itself cannot capture the reasoning behind a decision. Valid exceptions include:
+  - **Upstream bugs & workarounds:** Working around a library, framework, browser, or OS bug (include a link to the tracking issue or ticket).
+  - **External constraints & quirks:** Undocumented third-party API behavior, protocol/platform limitations, or legal/compliance requirements that force a specific implementation.
+  - **Non-obvious invariants & concurrency hazards:** Subtle ordering requirements, lock guarantees, or race-condition preventions that would break if someone "cleans up" the code.
+  - **Deliberate tradeoffs & rejected alternatives:** Explaining why a simpler or more idiomatic approach was intentionally avoided (e.g., a profiled performance optimization or backwards-compatibility constraint).
+  - **Non-obvious domain rules:** Business edge cases or regulatory formulas whose rationale is not self-evident from domain names alone (link to the spec or ADR when available).
+- **Keep comments accurate:** Update or delete comments whenever the surrounding code changes; stale comments are worse than no comments.
 
 ## Suppressions, Repo Config & Source Control
 
